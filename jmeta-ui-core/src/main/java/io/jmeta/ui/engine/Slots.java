@@ -9,7 +9,7 @@ import java.util.*;
  * <p>
  * Example:
  * <pre>{@code
- * ctx.render(cardTemplate, props, SlotMap.builder()
+ * ctx.render(cardTemplate, props, Slots.builder()
  *     .slot("header", () -> ctx.html("<h1>Title</h1>"))
  *     .slot("footer", () -> ctx.html("<footer>...</footer>"))
  *     .build()
@@ -25,14 +25,14 @@ public final class Slots {
     }
 
     /**
-     * Create a SlotMap with a single named slot.
+     * Create a Slots with a single named slot.
      */
     public static Slots of(String name, Runnable content) {
         return builder().slot(name, content).build();
     }
 
     /**
-     * Create a SlotMap with just a default slot.
+     * Create a Slots with just a default slot.
      */
     public static Slots ofDefault(Runnable content) {
         return of("default", content);

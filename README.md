@@ -7,14 +7,14 @@ Inspired by **JTE's compile-time safety** and **Angular's slot/projection model*
 
 ## Core Concepts
 
-| Concept | JMeta | Angular Equivalent |
-|---|---|---|
-| Component | `JMetaTemplate<P>` | `@Component` |
-| Props | `record Props(...)` | `@Input()` properties |
-| Slot projection | `SlotMap` + `ctx.slot("name")` | `<ng-content select="...">` |
+| Concept | JMeta                         | Angular Equivalent |
+|---|-------------------------------|---|
+| Component | `JMetaTemplate<P>`            | `@Component` |
+| Props | `record Props(...)`           | `@Input()` properties |
+| Slot projection | `Slots` + `ctx.slot("name")`  | `<ng-content select="...">` |
 | Composition | `ctx.render(template, props)` | Component tag in template |
-| Escape | `ctx.text(value)` | `{{ value }}` |
-| Raw HTML | `ctx.html(raw)` | `[innerHTML]` |
+| Escape | `ctx.text(value)`             | `{{ value }}` |
+| Raw HTML | `ctx.html(raw)`               | `[innerHTML]` |
 
 ---
 
@@ -90,7 +90,7 @@ public final class CardTemplate implements JMetaTemplate<CardTemplate.Props> {
 String html = engine.render(
     new CardTemplate(),
     new CardTemplate.Props(true),
-    SlotMap.builder()
+    Slots.builder()
         .slot("header", () -> ctx.html("<h2>My Card</h2>"))
         .slot("body",   () -> ctx.html("<p>Some content</p>"))
         .build()
@@ -118,7 +118,7 @@ public final class PageTemplate implements JMetaTemplate<PageTemplate.Props> {
         ctx.render(nav, new NavTemplate.Props(props.title()));
 
         ctx.render(card, new CardTemplate.Props(true),
-            SlotMap.builder()
+            Slots.builder()
                 .slot("header", () -> ctx.html("<h1>").text(props.title()).html("</h1>"))
                 .slot("body", () -> {
                     ctx.html("<ul>");
@@ -148,7 +148,7 @@ ctx.escape(value)          // returns escaped String
 
 // Component composition
 ctx.render(template, props)
-ctx.render(template, props, slotMap)
+ctx.render(template, props, slots)
 ctx.render(template, props, defaultSlotRunnable)
 
 // Slots
@@ -199,11 +199,11 @@ TemplateEngine engine = TemplateEngine.create();
 
 // → String
 engine.render(template, props)
-engine.render(template, props, slotMap)
+engine.render(template, props, slots)
 
 // → Writer
 engine.renderTo(template, props, writer)
-engine.renderTo(template, props, slotMap, writer)
+engine.renderTo(template, props, slots, writer)
 
 // → OutputStream (UTF-8)
 engine.renderTo(template, props, outputStream)
